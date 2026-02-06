@@ -22,7 +22,7 @@ export const homeStyles = (c: AppColors) =>
       color: c.text,
       fontSize: 20,
       fontWeight: "900",
-      letterSpacing: 0.3,
+      textAlign: "left",
     },
     
 
@@ -88,7 +88,7 @@ export const homeStyles = (c: AppColors) =>
       marginBottom: 12,
     },
 
-    // Image (real)
+    // Image 
     productImage: {
       width: "100%",
       height: 160,
@@ -97,7 +97,7 @@ export const homeStyles = (c: AppColors) =>
       marginBottom: 10,
     },
 
-    // Image placeholder (no crash)
+    // Image placeholder 
     imagePlaceholder: {
       width: "100%",
       height: 110,
@@ -140,7 +140,7 @@ export const homeStyles = (c: AppColors) =>
       paddingHorizontal: 12,
       borderRadius: 16,
     },
-    addBtnText: { color: "#111", fontWeight: "900", fontSize: 12 },
+    addBtnText: { color: "#111", fontWeight: "900", fontSize: 16 },
 
     // Modal
     modalOverlay: {
@@ -240,9 +240,9 @@ export const homeStyles = (c: AppColors) =>
       alignItems: "center",
       marginTop: 8,
     },
-    addToCartText: { color: "#111", fontWeight: "900", fontSize: 14 },
+    addToCartText: { color: "#111", fontWeight: "900", fontSize: 18 },
 
-    // Empty
+  
     emptyWrap: { paddingTop: 30, alignItems: "center" },
     emptyTitle: { color: c.text, fontWeight: "900", fontSize: 16 },
     emptySub: { color: c.muted, fontWeight: "600", marginTop: 6 },

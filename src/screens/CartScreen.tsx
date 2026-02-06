@@ -10,7 +10,17 @@ import { cartStyles } from "../styles/cartStyles";
 type Props = NativeStackScreenProps<RootStackParamList, "Cart">;
 
 export default function CartScreen({ navigation }: Props) {
-  const { items, increment, decrement, totalPrice, totalItems } = useCart();
+  const {
+    items,
+    increment,
+    decrement,
+    totalPrice,
+    totalItems,
+    selectedKeys,
+    toggleSelected,
+    selectedTotalPrice,
+    selectedTotalItems,
+  } = useCart();
   const { colors } = useTheme();
   const styles = cartStyles(colors);
 
@@ -61,9 +71,22 @@ export default function CartScreen({ navigation }: Props) {
             renderItem={({ item }) => {
               const linePrice = item.product.price * item.quantity; // 3rd: functionality of adding or reducing/removing product quantity
               const sizeLabel = item.size ?? "Default";
+              const key = `${item.product.id}::${item.size ?? "default"}`;
+              const selected = selectedKeys.includes(key);
 
               return (
-                <View style={styles.itemRow}>
+                <View style={[styles.itemRow, selected && styles.itemRowSelected]}>
+                  <Pressable
+                    onPress={() => toggleSelected(item.product.id, item.size)}
+                    style={({ pressed }) => [
+                      styles.checkWrap,
+                      selected && styles.checkWrapSelected,
+                      pressed && styles.pressed,
+                    ]}
+                  >
+                    {selected ? <Text style={styles.checkMark}>✓</Text> : null}
+                  </Pressable>
+
                   {item.product.image ? (
                     <View style={styles.thumb}>
                       <Image
@@ -115,19 +138,28 @@ export default function CartScreen({ navigation }: Props) {
             }}
           />
 
-         
+
           <View style={styles.footer}>
             <View style={styles.totalBox}>
-              <Text style={styles.totalLabel}>Total</Text>
-              <Text style={styles.totalValue}>{formatPeso(totalPrice)}</Text>
-              <Text style={styles.totalMeta}>{totalItems} item(s)</Text>
+              <Text style={styles.totalLabel}>Selected Total</Text>
+              <Text style={styles.totalValue}>{formatPeso(selectedTotalPrice)}</Text>
+              <Text style={styles.totalMeta}>
+                {selectedTotalItems} of {totalItems} item(s)
+              </Text>
             </View>
 
             <Pressable
               onPress={() => navigation.navigate("Checkout")}
-              style={({ pressed }) => [styles.checkoutBtn, pressed && styles.pressed]}
+              disabled={selectedTotalItems === 0}
+              style={({ pressed }) => [
+                styles.checkoutBtn,
+                selectedTotalItems === 0 && styles.checkoutBtnDisabled,
+                pressed && styles.pressed,
+              ]}
             >
-              <Text style={styles.checkoutBtnText}>Go to Checkout</Text>
+              <Text style={styles.checkoutBtnText}>
+                Go to Checkout ({selectedTotalItems})
+              </Text>
             </Pressable>
           </View>
         </>

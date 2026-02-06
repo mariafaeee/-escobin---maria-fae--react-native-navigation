@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { View, Text, FlatList, Pressable, TextInput, Image, Modal } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 
@@ -74,7 +75,7 @@ export default function HomeScreen({ navigation }: Props) {
             style={({ pressed }) => [styles.addBtn, pressed && styles.pressed]}
           >
            {/* 2nd: add button */}
-            <Text style={styles.addBtnText}>Add</Text>  
+            <Text style={styles.addBtnText}>+</Text>  
           </Pressable> 
         </View>
       </View>
@@ -82,11 +83,10 @@ export default function HomeScreen({ navigation }: Props) {
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       {/* Header */}
       <View style={styles.headerRow}>
         <Text style={styles.headerTitle}>Iconic You</Text>
-
         <Pressable // 5th Theme toggle 
           onPress={toggleTheme} 
           style={({ pressed }) => [styles.themeBtn, pressed && styles.pressed]}
@@ -119,7 +119,6 @@ export default function HomeScreen({ navigation }: Props) {
         </Pressable>
       </View>
 
-      {/* Grid */}
       <FlatList
         data={filtered}
         keyExtractor={(item) => item.id}
@@ -206,6 +205,6 @@ export default function HomeScreen({ navigation }: Props) {
           </View>
         </View>
       </Modal>
-    </View>
+    </SafeAreaView>
   );
 }

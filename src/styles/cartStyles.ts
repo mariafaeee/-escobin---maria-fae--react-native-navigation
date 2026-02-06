@@ -26,6 +26,30 @@ export const cartStyles = (c: AppColors) =>
       padding: 12,
       marginBottom: 12,
     },
+    itemRowSelected: {
+      borderColor: c.pink,
+    },
+
+    checkWrap: {
+      width: 24,
+      height: 24,
+      borderRadius: 12,
+      borderWidth: 2,
+      borderColor: c.border,
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: c.background,
+    },
+    checkWrapSelected: {
+      borderColor: c.pink,
+      backgroundColor: c.pink,
+    },
+    checkMark: {
+      color: "#111",
+      fontWeight: "900",
+      fontSize: 14,
+      lineHeight: 16,
+    },
 
     // Image placeholder
     thumb: {
@@ -154,6 +178,9 @@ export const cartStyles = (c: AppColors) =>
       paddingVertical: 14,
       borderRadius: 16,
       alignItems: "center",
+    },
+    checkoutBtnDisabled: {
+      opacity: 0.5,
     },
 
     checkoutBtnText: {

@@ -74,4 +74,13 @@ export const checkoutStyles = (c: AppColors) =>
       alignItems: "center",
     },
     primaryBtnText: { color: "#111", fontWeight: "900" },
+
+    emptyWrap: {
+      flex: 1,
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 10,
+    },
+    emptyTitle: { color: c.text, fontSize: 18, fontWeight: "900" },
+    emptySub: { color: c.muted, fontWeight: "600" },
   });

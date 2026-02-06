@@ -13,7 +13,7 @@ export const darkColors = {
   text: "#FFFFFF",
   card: "#14141A",
   muted: "#A1A1AA",
-  pink: "#F7A9B8",
+  pink: "#C77A8A",
   pinkSoft: "#2A1A20",
   border: "#2B2B33",
 };
